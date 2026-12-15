@@ -10,8 +10,8 @@ import { LiveBadge } from "./common/Badges";
 
 const normalizeEmbed = (url = "") => {
   if (!url) return "";
-  const youtube = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
-  if (youtube) return `https://www.youtube.com/embed/${youtube[1]}?autoplay=1&mute=1`;
+  const youtube = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  if (youtube) return `https://www.youtube.com/embed/${youtube[1]}?autoplay=1&mute=1&playsinline=1`;
   return url;
 };
 
