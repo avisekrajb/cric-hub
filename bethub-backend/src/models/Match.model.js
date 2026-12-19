@@ -215,6 +215,14 @@ const matchSchema = new mongoose.Schema(
     result: { type: resultSchema, default: () => ({}) },
     playerOfMatch: { type: mongoose.Schema.Types.ObjectId, ref: "Player" },
     stream: { type: streamSchema, default: () => ({}) },
+    sync: {
+      enabled: { type: Boolean, default: false },
+      provider: { type: String, default: "" },
+      league: { type: String, default: "" },
+      eventId: { type: String, default: "" },
+      lastSyncAt: Date,
+      lastError: { type: String, default: "" },
+    },
     officials: {
       umpires: { type: String, default: "" },
       referee: { type: String, default: "" },

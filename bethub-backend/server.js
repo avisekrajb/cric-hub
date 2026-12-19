@@ -16,6 +16,7 @@ import { initRealtime } from "./src/realtime/index.js";
 import { bootstrap } from "./src/services/bootstrap.js";
 import { getLimits } from "./src/services/platformsettings.service.js";
 import { startLiveWatchdog } from "./src/services/livewatchdog.service.js";
+import { startLivescoreSync } from "./src/services/livescore.service.js";
 
 const app = express();
 
@@ -70,6 +71,7 @@ app.use(errorHandler);
 const server = http.createServer(app);
 initRealtime(server);
 let stopWatchdog = null;
+let stopLivescore = null;
 
 const start = async () => {
   try {
@@ -79,6 +81,7 @@ const start = async () => {
 
     const limits = await getLimits({ fresh: true });
     stopWatchdog = startLiveWatchdog();
+    if (process.env.LIVE_SYNC_ENABLED !== "false") stopLivescore = startLivescoreSync();
 
     server.listen(env.port, () => {
       logger.ok(`Bethub API listening on http://localhost:${env.port}`);
@@ -96,6 +99,7 @@ const start = async () => {
 const shutdown = async (signal) => {
   logger.warn(`${signal} received. Shutting down…`);
   stopWatchdog?.();
+  stopLivescore?.();
   server.close(() => logger.info("HTTP server closed"));
   try {
     await mongoose.disconnect();

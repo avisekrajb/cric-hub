@@ -27,6 +27,7 @@ const playerSchema = new mongoose.Schema(
     isCaptain: { type: Boolean, default: false },
     isWicketkeeper: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true, index: true },
+    espnId: { type: String, default: "", index: true },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }

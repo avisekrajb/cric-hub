@@ -21,6 +21,7 @@ const teamSchema = new mongoose.Schema(
     coach: { type: String, trim: true, maxlength: 90, default: "" },
     homeGround: { type: String, trim: true, maxlength: 120, default: "" },
     isActive: { type: Boolean, default: true, index: true },
+    espnId: { type: String, default: "" },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }
